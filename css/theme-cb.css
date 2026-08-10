@@ -124,6 +124,14 @@ a:hover, a:focus{ color: var(--sage); text-decoration: underline; }
 .owl-carousel.home-slider .slider-item:not(.bread-item) .overlay{
   background: linear-gradient(135deg, #6E8B62 0%, #9AB08C 100%) !important;
   opacity: .55 !important;
+  /* fix: overlay was stacking above the slider text and swallowing taps on
+     "Make an Appointment" (most noticeable on mobile, where it's the main
+     way to book); overlay is purely decorative, so let clicks pass through */
+  pointer-events: none;
+}
+.owl-carousel.home-slider .slider-item:not(.bread-item) .slider-text{
+  position: relative;
+  z-index: 1;
 }
 .owl-carousel.home-slider .slider-item.bread-item .overlay{
   background: linear-gradient(135deg, #6E8B62 0%, #9AB08C 100%) !important;
@@ -432,6 +440,11 @@ a:hover, a:focus{ color: var(--sage); text-decoration: underline; }
   overflow: hidden;
   box-shadow: 0 15px 40px -28px rgba(32,36,28,.3);
   margin-bottom: 20px;
+  /* fix: unlike .service-card / .why-us-card / .pt-card, this was missing
+     width:100% — inside its d-flex column it was shrinking to content
+     width instead of filling the column, leaving a blank gap and making
+     it look off-center/misaligned on mobile */
+  width: 100%;
 }
 .staff-card-img{
   height: 180px;
@@ -749,12 +762,25 @@ img, iframe{ max-width: 100%; height: auto; }
     max-width: 50%;
   }
 }
+@media (max-width: 767.98px){
+  /* Team / "Meet Our Doctors" staff cards only had col-lg-3/col-md-6, so
+     below 768px they had no grid sizing at all and sat squeezed side by
+     side instead of stacking - align them like the other card grids */
+  .team-card-row > [class*="col-"]{
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+}
 @media (max-width: 575.98px){
   .service-card-row > [class*="col-"],
   .why-us-row > [class*="col-"],
   .pt-card, .pricing-entry{
     flex: 0 0 100%;
     max-width: 100%;
+  }
+  .team-card-row > [class*="col-"]{
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
 }
 
@@ -781,6 +807,13 @@ img, iframe{ max-width: 100%; height: auto; }
   }
   .owl-carousel.home-slider .slider-item.bread-item .slider-text h1{
     font-size: 26px !important;
+  }
+  /* fix: dots were fixed at bottom:130px from style.css, which lands mid-slide
+     once the hero is shortened to 450px here — sitting right on top of the
+     "Make an Appointment" button and blocking taps. Move them to the bottom
+     edge so they clear the button and content above. */
+  .owl-carousel.home-slider .owl-dots{
+    bottom: 12px !important;
   }
 }
 
